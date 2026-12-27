@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ne Yapardın?</title>
+<meta name="description" content="Çocuklar için resimli Türkçe doğal afet güvenlik oyunu. Deprem, sel, yıldırım, orman yangını ve tsunami senaryoları, afet bilgileri ve deprem çantası listesi.">
+<style>
+:root{box-sizing:border-box;--bg:#e8f1ff;--card:#fff;--ink:#14234a;--line:#14234a;--sun:#ffd23f;--ok:#c6f0cf;--no:#ffd6cf;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1830;--card:#1b2747;--ink:#eef3ff;--line:#8fa6e0;--sun:#8a6a00;--ok:#1f5c34;--no:#6e2e27}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1830;--card:#1b2747;--ink:#eef3ff;--line:#8fa6e0;--sun:#8a6a00;--ok:#1f5c34;--no:#6e2e27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.5 ui-rounded,"Nunito",system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:1.25rem}
+h1{font-size:1.5rem;margin:0}
+.icon{font-size:4.5rem;text-align:center;margin:1rem 0}
+.icon svg{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:1rem}
+button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.9rem 1rem;margin:.7rem 0;cursor:pointer}
+button:disabled{cursor:default}
+button.ok{background:var(--ok)}
+button.no{background:var(--no)}
+button:focus-visible{outline:4px solid var(--sun)}
+#why{font-weight:600}
+nav{display:flex;gap:.5rem;margin:.75rem 0}
+nav a{flex:1;text-align:center;padding:.5rem;border:2px solid var(--line);border-radius:2rem;color:var(--ink);text-decoration:none;background:var(--card)}
+nav a[aria-current]{background:var(--sun)}
+h2{font-size:1.15rem;margin:1.5rem 0 .25rem}
+label{display:block;background:var(--card);border-radius:.8rem;padding:.7rem 1rem;margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Ne Yapardın?</h1>
+<nav><a href="#oyun">Oyun</a><a href="#bilgi">Bilgiler</a><a href="#canta">Çanta</a></nav>
+<section id="oyun">
+<div id="step"></div>
+<div id="app" aria-live="polite"></div>
+</section>
+<section id="bilgi" hidden>
+<h2>Deprem</h2><p>Sarsıntıda çök, kapan, tutun. Bitince bir büyükle dışarı çık.</p>
+<h2>Sel</h2><p>Yüksek bir yere çık. Akan suya girme.</p>
+<h2>Yıldırım</h2><p>Kapalı bir binaya gir. Ağaç altında bekleme.</p>
+<h2>Orman yangını</h2><p>Dumandan uzaklaş, büyüğüne söyle, 112 aransın.</p>
+<h2>Tsunami</h2><p>Deniz çekilirse ya da sahilde güçlü sarsıntı olursa hemen yükseğe git.</p>
+<p><b>Acil yardım: 112</b></p>
+</section>
+<section id="canta" hidden>
+<p>Ailenle birlikte hazırladıklarını işaretle.</p>
+<label><input type="checkbox"> Su</label>
+<label><input type="checkbox"> Bozulmayan yiyecek</label>
+<label><input type="checkbox"> El feneri ve yedek pil</label>
+<label><input type="checkbox"> İlk yardım malzemesi</label>
+<label><input type="checkbox"> Düdük</label>
+<label><input type="checkbox"> Pilli radyo</label>
+<label><input type="checkbox"> Battaniye</label>
+<label><input type="checkbox"> Gerekli ilaçlar (büyükler hazırlar)</label>
+</section>
+</main>
+<script>
+const S=[
+[`<svg viewBox="0 0 300 170" role="img" aria-label="Evin salonu, lamba sallanıyor, ortada sağlam bir masa"><rect width="300" height="170" fill="#ffe9c7"/><rect y="130" width="300" height="40" fill="#b98552"/><path d="M150 0L175 45" stroke="#444" stroke-width="3"/><path d="M160 58L175 40L192 56Z" fill="#e9a400"/><rect x="40" y="95" width="100" height="10" fill="#6b4226"/><path d="M48 105V150M132 105V150" stroke="#6b4226" stroke-width="8"/><path d="M225 20L212 55L232 70L218 110" fill="none" stroke="#8a5a3a" stroke-width="3"/><text x="195" y="150" font-size="52">🧒</text></svg>`,"Evdesin ve her yer sallanıyor. Deprem!","Masanın yanında çök, kapan, tutun.","Merdivenlerden koşarım.","Balkona çıkarım.","Camlardan ve devrilebilecek eşyalardan uzak dur. Sarsıntı bitince bir büyükle dışarı çık."],
+[`<svg viewBox="0 0 300 170" role="img" aria-label="Sular altında kalan sokak ve arkada yüksek bir tepe"><rect width="300" height="170" fill="#9fb3c8"/><rect y="130" width="300" height="40" fill="#3f7fb5"/><path d="M160 130Q235 30 300 70V130Z" fill="#5f9e55"/><rect x="25" y="70" width="65" height="75" fill="#e7c9a0"/><path d="M18 72L57 40L97 72Z" fill="#a8432f"/><path d="M0 130q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V170H0Z" fill="#3f7fb5"/><text x="105" y="135" font-size="40">🧒</text><text x="120" y="35" font-size="32">🌧️</text></svg>`,"Çok yağmur yağdı, sokağı su basıyor.","Büyüklerle yüksek bir yere çıkarım.","Suda yürüyerek oynarım.","Bodruma saklanırım.","Akan su az görünse de insanı düşürebilir. Suya girme."],
+[`<svg viewBox="0 0 300 170" role="img" aria-label="Fırtınalı bir kır, tek bir ağaç ve uzakta bir ev"><rect width="300" height="170" fill="#5b6577"/><rect y="130" width="300" height="40" fill="#6f9a4c"/><path d="M150 0L130 55H148L125 105L175 45H155L175 0Z" fill="#ffd23f"/><rect x="48" y="80" width="12" height="55" fill="#6b4226"/><circle cx="54" cy="68" r="32" fill="#2f6b38"/><rect x="230" y="95" width="48" height="40" fill="#e7c9a0"/><path d="M224 97L254 70L284 97Z" fill="#a8432f"/><text x="135" y="150" font-size="40">🧒</text></svg>`,"Kırdasın, şimşek çakıyor ve gök gürlüyor.","Büyüklerle hemen kapalı bir binaya girerim.","Ağacın altında beklerim.","Uçurtma uçurmaya devam ederim.","Yıldırım yüksek şeylere düşebilir. Ağaç altı güvenli değildir."],
+[`<svg viewBox="0 0 300 170" role="img" aria-label="Ormandan yükselen alevler ve duman"><rect width="300" height="170" fill="#f3b27a"/><rect y="130" width="300" height="40" fill="#7a6a45"/><circle cx="225" cy="35" r="28" fill="#777"/><circle cx="255" cy="55" r="32" fill="#888"/><text x="185" y="135" font-size="48">🌲</text><text x="240" y="140" font-size="48">🔥</text><text x="205" y="150" font-size="44">🔥</text><text x="150" y="135" font-size="48">🌲</text><text x="35" y="150" font-size="44">🧒</text></svg>`,"Piknikte ormandan duman yükseldiğini gördün.","Uzaklaşır, büyüğüme söylerim ve 112 aranır.","Yakından bakmaya giderim.","Kendim söndürmeye çalışırım.","Orman yangını çok hızlı yayılır. Dumandan uzaklaş."],
+[`<svg viewBox="0 0 300 170" role="img" aria-label="Sahil, geri çekilen deniz ve yüksek tepe"><rect width="300" height="170" fill="#bfe3ff"/><rect y="130" width="300" height="40" fill="#e8cf8e"/><rect y="108" width="75" height="28" fill="#2d78b5"/><path d="M180 135Q255 20 300 50V135Z" fill="#5f9e55"/><text x="120" y="150" font-size="40">🧒</text><text x="85" y="150" font-size="22">🐟</text></svg>`,"Sahildesin. Yer sallandı ve deniz birden geri çekildi.","Hemen denizden uzağa, yükseğe giderim.","Balıkları toplamaya giderim.","Dalgayı izlemek için beklerim.","Bu, tsunami habercisi olabilir. Bekleme, büyüklerle yükseğe çık."]
+];
+let i=0,score=0;
+const app=document.getElementById('app'),step=document.getElementById('step');
+function shuffle(list){
+  const copy=[...list];
+  for(let k=copy.length-1;k>0;k--){
+    const j=Math.floor(Math.random()*(k+1));
+    [copy[k],copy[j]]=[copy[j],copy[k]];
+  }
+  return copy;
+}
+function btn(t,f){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;app.appendChild(b);return b}
+function show(){
+  app.innerHTML='';
+  if(i===S.length){
+    step.textContent='';
+    app.innerHTML=`<div class="icon">⭐</div><p>${S.length} sorudan ${score} tanesini ilk seferde bildin. Acil durumda numara: <b>112</b>.</p>`;
+    btn('Yeniden oyna',()=>{i=score=0;show()});
+    return;
+  }
+  const [ic,q,a,b,c,w]=S[i];
+  step.textContent=`Soru ${i+1} / ${S.length}`;
+  app.innerHTML=`<div class="icon">${ic}</div><p>${q}</p>`;
+  let done=false,first=true;
+  shuffle([a,b,c]).forEach(t=>{
+    const el=btn(t,()=>{
+      if(done)return;
+      if(t===a){done=true;if(first)score++;el.className='ok';why.textContent='Doğru! '+w;btn('Sonraki',()=>{i++;show()})}
+      else{first=false;el.className='no';el.disabled=true;why.textContent='Bu güvenli değil. Bir daha dene.'}
+    });
+  });
+  const why=document.createElement('p');why.id='why';app.appendChild(why);
+}
+show();
+function route(){
+  const v=['bilgi','canta'].includes(location.hash.slice(1))?location.hash.slice(1):'oyun';
+  document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==v);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',route);route();
+const boxes=document.querySelectorAll('#canta input[type="checkbox"]');
+try{const k=JSON.parse(localStorage.getItem('canta')||'[]');boxes.forEach((b,n)=>b.checked=!!k[n])}catch(e){}
+boxes.forEach(b=>b.onchange=()=>{try{localStorage.setItem('canta',JSON.stringify([...boxes].map(x=>x.checked)))}catch(e){}});
+</script>
+</body>
+</html>
